@@ -100,6 +100,12 @@ export interface IBusiness {
     personNameMatch?: string;
     /**May be date or something like 'Perpetual' */
     inactiveDate?: string;
+    /**
+     * The date the business was reinstated or revived after a dissolution or revocation, in the state's own format
+     * (as filingDate and inactiveDate are). Present only where the state's record shows one. A reinstated business can
+     * still carry the earlier dissolution date in inactiveDate; status says where it stands now.
+     */
+    reinstatementDate?: string;
     /** Beta AI-based confidence score that attempts human-like matching to determine result accuracy */
     aiConfidenceLevel?: number;
     /** Whether the registered agent has resigned */
