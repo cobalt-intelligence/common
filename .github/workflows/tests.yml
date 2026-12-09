@@ -1,5 +1,9 @@
 name: Tests CI
 on: [push, pull_request]
+# statuses: write is for the two steps below that post the `tests` commit status.
+permissions:
+  contents: read
+  statuses: write
 jobs:
   test:
     runs-on: ubuntu-latest
