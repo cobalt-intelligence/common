@@ -386,6 +386,14 @@ export interface IUCCData {
     filingDate: string;
     /** Status of the UCC filing */
     status?: string;
+    /**
+     * The filing's status in one of three words, beside the state's own word in status, which stays as the state gives
+     * it. Active: the state says the lien is in force, and nothing read on file says otherwise. Inactive: the state's
+     * word says the lien has ended. Unconfirmed: the lien is on file, but what was read cannot confirm it is in force
+     * (for example, a termination is on file while the state still says it is active). Only some states set it, and a
+     * filing stored before its state set it has none.
+     */
+    normalizedStatus?: 'Active' | 'Inactive' | 'Unconfirmed';
     /** Date the UCC filing lapses/expires */
     lapseDate?: string;
     /** URL to the UCC filing image/document */
